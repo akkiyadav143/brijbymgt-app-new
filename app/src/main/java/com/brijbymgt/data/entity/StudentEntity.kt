@@ -13,6 +13,7 @@ data class StudentEntity(
     val penNo: String = "",
     val aaparId: String = "",
     val dbt: String = "No", // "Yes" or "No"
+    val cwn: String = "No", // "Yes" or "No"
     val studentClass: String = "Class 1", // "Class 0", "Class 1".."Class 8", "CL Pass"
     val studentName: String = "",
     val dob: String = "",

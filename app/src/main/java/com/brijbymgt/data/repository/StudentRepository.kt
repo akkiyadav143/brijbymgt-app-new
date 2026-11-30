@@ -670,6 +670,7 @@ class StudentRepository(
         var aadharCount = 0
         var aaparCount = 0
         var dbtCount = 0
+        var cwnCount = 0
 
         for (item in list) {
             val student = item.student
@@ -680,6 +681,7 @@ class StudentRepository(
             if (student.studentAdhar.isNotBlank()) aadharCount++
             if (student.aaparId.isNotBlank()) aaparCount++
             if (student.dbt.equals("Yes", ignoreCase = true)) dbtCount++
+            if (student.cwn.equals("Yes", ignoreCase = true)) cwnCount++
 
             when (student.caste.uppercase().trim()) {
                 "GEN" -> {
@@ -717,6 +719,7 @@ class StudentRepository(
             aadharCount = aadharCount,
             aaparCount = aaparCount,
             dbtCount = dbtCount,
+            cwnCount = cwnCount,
             selectedClassFilter = selectedClassFilter,
             classCounts = classCountsMap
         )

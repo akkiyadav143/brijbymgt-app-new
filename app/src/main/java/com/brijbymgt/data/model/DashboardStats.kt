@@ -19,6 +19,7 @@ data class DashboardStats(
     val aadharCount: Int = 0,
     val aaparCount: Int = 0,
     val dbtCount: Int = 0,
+    val cwnCount: Int = 0,
     val selectedClassFilter: String = "ALL CL",
     val classCounts: Map<String, Int> = emptyMap()
 )

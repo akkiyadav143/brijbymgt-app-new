@@ -192,10 +192,11 @@ class DashboardFragment : Fragment() {
                     stats.minorityStats.female
                 )
 
-                // 2. AADHAR, APAAR, DBT
+                // 2. AADHAR, APAAR, DBT, CWN
                 binding.tvAadharCount.text = stats.aadharCount.toString()
                 binding.tvAaparCount.text = stats.aaparCount.toString()
                 binding.tvDbtCount.text = stats.dbtCount.toString()
+                binding.tvCwnCount.text = stats.cwnCount.toString()
 
                 // 3. Class-wise counts banner (Count Number ONLY +4pt larger in Harlequin Green #3FFF00)
                 val map = stats.classCounts

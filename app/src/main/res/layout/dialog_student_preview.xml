@@ -195,6 +195,11 @@
                                 <TextView android:id="@+id/tvPreviewDbt" android:layout_width="70dp" android:layout_height="wrap_content" android:textSize="11sp" android:textStyle="bold" android:textColor="#2E7D32" />
                             </LinearLayout>
 
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="4dp">
+                                <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="CWN Status :" android:textStyle="bold" android:textSize="11sp" android:textColor="#334155" />
+                                <TextView android:id="@+id/tvPreviewCwn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="11sp" android:textStyle="bold" android:textColor="#1565C0" />
+                            </LinearLayout>
+
                             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                                 <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="Gender :" android:textStyle="bold" android:textSize="11sp" android:textColor="#334155" />
                                 <TextView android:id="@+id/tvPreviewGender" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="11sp" android:textColor="#0F172A" />

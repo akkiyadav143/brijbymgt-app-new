@@ -50,6 +50,7 @@ object StudentPreviewHelper {
         binding.tvPreviewCaste.text = s.caste.ifBlank { "-" }
         binding.tvPreviewCo.text = s.co.ifBlank { "-" }
         binding.tvPreviewDbt.text = s.dbt
+        binding.tvPreviewCwn.text = s.cwn
         binding.tvPreviewGender.text = s.gender.ifBlank { "-" }
 
         // Father Photo & Info

@@ -152,7 +152,7 @@ object PdfPrintHelper {
                 y = maxOf(y + 90f, textY + 5f)
 
                 // Pastel Bottom Box for Basic Details
-                val pastelBoxRect = RectF(margin + 6f, y, A4_WIDTH - margin - 6f, y + 42f)
+                val pastelBoxRect = RectF(margin + 6f, y, A4_WIDTH - margin - 6f, y + 58f)
                 canvas.drawRoundRect(pastelBoxRect, 4f, 4f, paintBoxBg)
 
                 val py = y + 14f
@@ -167,7 +167,11 @@ object PdfPrintHelper {
                 canvas.drawText("DBT Status :", margin + 280f, py2, paintBold)
                 canvas.drawText(s.dbt, margin + 370f, py2, paintBold)
 
-                y += 54f
+                val py3 = y + 46f
+                canvas.drawText("CWN Status :", margin + 12f, py3, paintBold)
+                canvas.drawText(s.cwn, margin + 110f, py3, paintNormal)
+
+                y += 70f
                 canvas.drawRoundRect(RectF(margin, basicSecStart, A4_WIDTH - margin, y), 6f, 6f, paintBorder)
                 y += 14f
 

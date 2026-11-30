@@ -213,20 +213,21 @@
             android:gravity="center_vertical"
             android:layout_marginBottom="10dp">
 
-            <!-- 7. CLASS (LEFT SIDE) -->
+            <!-- 7. CLASS -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginEnd="8dp">
+                android:layout_marginEnd="4dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="7. Class *"
                     android:textStyle="bold"
-                    android:textColor="#333333" />
+                    android:textColor="#333333"
+                    android:textSize="11sp" />
 
                 <Spinner
                     android:id="@+id/spinnerClass"
@@ -235,19 +236,21 @@
                     android:layout_marginTop="2dp" />
             </LinearLayout>
 
-            <!-- 6. DBT (RIGHT SIDE) -->
+            <!-- 6. DBT -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:layout_marginEnd="4dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="6. DBT *"
                     android:textStyle="bold"
-                    android:textColor="#333333" />
+                    android:textColor="#333333"
+                    android:textSize="11sp" />
 
                 <RadioGroup
                     android:id="@+id/rgDbt"
@@ -262,13 +265,56 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Yes"
-                        android:layout_marginEnd="8dp" />
+                        android:textSize="11sp"
+                        android:layout_marginEnd="4dp" />
 
                     <RadioButton
                         android:id="@+id/rbDbtNo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="No"
+                        android:textSize="11sp"
+                        android:checked="true" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- CWN -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CWN"
+                    android:textStyle="bold"
+                    android:textColor="#333333"
+                    android:textSize="11sp" />
+
+                <RadioGroup
+                    android:id="@+id/rgCwn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="2dp">
+
+                    <RadioButton
+                        android:id="@+id/rbCwnYes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Yes"
+                        android:textSize="11sp"
+                        android:layout_marginEnd="4dp" />
+
+                    <RadioButton
+                        android:id="@+id/rbCwnNo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No"
+                        android:textSize="11sp"
                         android:checked="true" />
                 </RadioGroup>
             </LinearLayout>

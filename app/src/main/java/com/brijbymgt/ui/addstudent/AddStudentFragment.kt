@@ -576,6 +576,7 @@ class AddStudentFragment : Fragment() {
             else -> ""
         }
         val selectedDbt = if (binding.rbDbtYes.isChecked) "Yes" else "No"
+        val selectedCwn = if (binding.rbCwnYes.isChecked) "Yes" else "No"
         val selectedClass = binding.spinnerClass.selectedItem.toString()
 
         val selectedCaste = when (binding.rgCaste.checkedRadioButtonId) {
@@ -595,6 +596,7 @@ class AddStudentFragment : Fragment() {
             penNo = binding.etPenNo.text.toString().trim(),
             aaparId = binding.etAaparId.text.toString().trim(),
             dbt = selectedDbt,
+            cwn = selectedCwn,
             studentClass = selectedClass,
             studentName = binding.etStudentName.text.toString().trim(),
             dob = binding.etDob.text.toString().trim(),
@@ -872,6 +874,7 @@ class AddStudentFragment : Fragment() {
         binding.etAaparId.setText(s.aaparId)
 
         if (s.dbt.equals("Yes", true)) binding.rbDbtYes.isChecked = true else binding.rbDbtNo.isChecked = true
+        if (s.cwn.equals("Yes", true)) binding.rbCwnYes.isChecked = true else binding.rbCwnNo.isChecked = true
 
         val classes = arrayOf(
             "Class 1", "Class 2", "Class 3", "Class 4",
@@ -980,6 +983,8 @@ class AddStudentFragment : Fragment() {
         binding.etAdmissionDate.setText("")
         binding.etStudentAdhar.setText("")
         binding.etCo.setText("")
+        binding.rbDbtNo.isChecked = true
+        binding.rbCwnNo.isChecked = true
         binding.rgGender.clearCheck()
         binding.rgCaste.clearCheck()
         binding.etFatherName.setText("")

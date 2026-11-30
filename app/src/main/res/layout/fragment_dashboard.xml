@@ -274,6 +274,7 @@
                 android:layout_width="0dp"
                 android:layout_height="54dp"
                 android:layout_weight="1"
+                android:layout_marginEnd="4dp"
                 app:cardBackgroundColor="#F0FDF4"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="2dp"
@@ -296,6 +297,43 @@
 
                     <TextView
                         android:id="@+id/tvDbtCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#0F172A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CWN CARD (SMALL) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCwn"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="#FEF3C7"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#FDE68A">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CWN"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="#B45309" />
+
+                    <TextView
+                        android:id="@+id/tvCwnCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
