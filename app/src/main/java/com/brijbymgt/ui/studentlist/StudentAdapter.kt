@@ -86,6 +86,15 @@ class StudentAdapter(
         holder.binding.tvClassTab.text = formattedClass
         holder.binding.tvCategoryTab.text = s.caste.ifBlank { "GEN" }
 
+        if (s.cwn.equals("Yes", true)) {
+            holder.binding.tvCwnTab.visibility = View.VISIBLE
+            holder.binding.tvCwnTab.text = "CWN"
+            holder.binding.tvCwnTab.setBackgroundColor(Color.parseColor("#0D47A1")) // Dark Blue
+            holder.binding.tvCwnTab.setTextColor(Color.parseColor("#FFD700")) // Vibrant Yellow
+        } else {
+            holder.binding.tvCwnTab.visibility = View.GONE
+        }
+
         // Category Badge Background Color
         val catBgColor = when (s.caste.uppercase().trim()) {
             "GEN" -> Color.parseColor("#D32F2F") // Red

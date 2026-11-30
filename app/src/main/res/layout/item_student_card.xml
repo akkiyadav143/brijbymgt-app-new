@@ -91,18 +91,40 @@
                     android:paddingVertical="3dp"
                     android:layout_marginBottom="4dp" />
 
-                <!-- CASTE TAB -->
-                <TextView
-                    android:id="@+id/tvCategoryTab"
+                <!-- CASTE ROW (CWN TO THE LEFT OF CASTE) -->
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="#4E342E"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:paddingHorizontal="6dp"
-                    android:paddingVertical="3dp"
-                    android:layout_marginBottom="4dp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="4dp">
+
+                    <TextView
+                        android:id="@+id/tvCwnTab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CWN"
+                        android:background="#0D47A1"
+                        android:textColor="#FFD700"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="3dp"
+                        android:layout_marginEnd="4dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvCategoryTab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="#4E342E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="3dp" />
+
+                </LinearLayout>
 
                 <!-- GENDER TAB -->
                 <TextView
