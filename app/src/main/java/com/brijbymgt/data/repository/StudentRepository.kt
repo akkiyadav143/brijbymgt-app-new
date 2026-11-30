@@ -591,15 +591,17 @@ class StudentRepository(
         return studentDao.getAllActiveStudentsWithDetails().map { allStudents ->
             val classCountsMap = mutableMapOf<String, Int>()
             var classes1To8Total = 0
+            var grandTotal = 0
 
             for (item in allStudents) {
                 val classKey = normalizeClassKey(item.student.studentClass)
                 classCountsMap[classKey] = (classCountsMap[classKey] ?: 0) + 1
+                grandTotal++
                 if (classKey in listOf("CL 1", "CL 2", "CL 3", "CL 4", "CL 5", "CL 6", "CL 7", "CL 8")) {
                     classes1To8Total++
                 }
             }
-            classCountsMap["TOTAL"] = classes1To8Total
+            classCountsMap["TOTAL"] = grandTotal
             classCountsMap["ALL CL"] = classes1To8Total
 
             val filteredList = if (selectedClassFilter == "ALL CL") {

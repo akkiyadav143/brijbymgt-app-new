@@ -185,6 +185,11 @@ class StudentListViewModel(private val repository: StudentRepository) : ViewMode
                     "AADHAR" -> if (s.studentAdhar.isBlank()) return@filter false
                     "APAAR" -> if (s.aaparId.isBlank()) return@filter false
                     "DBT" -> if (!s.dbt.equals("Yes", ignoreCase = true)) return@filter false
+                    "CWN" -> if (!s.cwn.equals("Yes", ignoreCase = true)) return@filter false
+                    "NO_AADHAR" -> if (s.studentAdhar.isNotBlank()) return@filter false
+                    "NO_APAAR" -> if (s.aaparId.isNotBlank()) return@filter false
+                    "NO_DBT" -> if (s.dbt.equals("Yes", ignoreCase = true)) return@filter false
+                    "AADHAAR_YES_APAAR_NO" -> if (s.studentAdhar.isBlank() || s.aaparId.isNotBlank()) return@filter false
                 }
             }
 

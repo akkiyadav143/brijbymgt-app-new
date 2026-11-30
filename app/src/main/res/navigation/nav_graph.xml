@@ -55,6 +55,12 @@
         tools:layout="@layout/fragment_mdm_report" />
 
     <fragment
+        android:id="@+id/nav_o_report"
+        android:name="com.brijbymgt.ui.oreport.OReportFragment"
+        android:label="O Reports"
+        tools:layout="@layout/fragment_o_report" />
+
+    <fragment
         android:id="@+id/nav_caste_report"
         android:name="com.brijbymgt.ui.castereport.CasteReportFragment"
         android:label="Caste Report"

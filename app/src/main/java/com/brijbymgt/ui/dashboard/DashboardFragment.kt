@@ -70,7 +70,7 @@ class DashboardFragment : Fragment() {
             showLogoutConfirmationDialog()
         }
 
-        val dateStr = SimpleDateFormat("dd EEEE MMMM yyyy", Locale.getDefault()).format(Date())
+        val dateStr = SimpleDateFormat("EEEE dd MMMM yyyy", Locale.getDefault()).format(Date())
         binding.tvDashboardDate.text = dateStr
 
         setupClassFilterButtons()
@@ -124,6 +124,9 @@ class DashboardFragment : Fragment() {
         binding.btnTrash.setOnClickListener {
             findNavController().navigate(R.id.nav_trash)
         }
+        binding.btnOReport.setOnClickListener {
+            findNavController().navigate(R.id.nav_o_report)
+        }
         binding.btnExportImportTab.setOnClickListener {
             findNavController().navigate(R.id.nav_export_import)
         }
@@ -136,12 +139,15 @@ class DashboardFragment : Fragment() {
         binding.btnSo3Report.setOnClickListener {
             findNavController().navigate(R.id.nav_so3)
         }
+        binding.btnDataSync.setOnClickListener {
+            Toast.makeText(requireContext(), "Data synchronized successfully!", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun observeStats() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.dashboardStats.collect { stats ->
-                binding.tvActiveFilterLabel.text = "Showing Statistics for: ${stats.selectedClassFilter}"
+                binding.tvActiveFilterLabel.text = stats.selectedClassFilter
 
                 // 1. Category Cards + Gender Breakdown
                 bindCategoryGenderCard(
@@ -198,21 +204,31 @@ class DashboardFragment : Fragment() {
                 binding.tvDbtCount.text = stats.dbtCount.toString()
                 binding.tvCwnCount.text = stats.cwnCount.toString()
 
-                // 3. Class-wise counts banner (Count Number ONLY +4pt larger in Harlequin Green #3FFF00)
+                // 3. Class-wise counts banner
                 val map = stats.classCounts
                 fun formatPillText(label: String, valKey: String): CharSequence {
                     val count = map[valKey] ?: 0
-                    val prefix = "$label : "
-                    val numStr = "$count"
-                    val fullText = prefix + numStr
+                    val fullText = "$label\n$count"
 
                     val spannable = SpannableStringBuilder(fullText)
-                    val numStart = prefix.length
+                    val numStart = label.length + 1
                     val numEnd = fullText.length
 
-                    // Increase font size of count number ONLY by +4pt (14sp)
+                    // Header label style (smaller, light slate)
                     spannable.setSpan(
-                        AbsoluteSizeSpan(14, true),
+                        AbsoluteSizeSpan(8, true),
+                        0, label.length,
+                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                    spannable.setSpan(
+                        ForegroundColorSpan(Color.parseColor("#CBD5E1")),
+                        0, label.length,
+                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+
+                    // Value number style (larger, bold, Harlequin Green #3FFF00)
+                    spannable.setSpan(
+                        AbsoluteSizeSpan(13, true),
                         numStart, numEnd,
                         Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
                     )

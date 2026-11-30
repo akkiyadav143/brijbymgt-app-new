@@ -590,6 +590,7 @@ object BackupRestoreHelper {
             put("address", s.address)
             put("other", s.other)
             put("rationCard", s.rationCard)
+            put("cwn", s.cwn)
             put("isDeleted", s.isDeleted)
             put("deletedAt", if (s.deletedAt != null) s.deletedAt!! else JSONObject.NULL)
         }
@@ -604,6 +605,7 @@ object BackupRestoreHelper {
             penNo = obj.optString("penNo", ""),
             aaparId = obj.optString("aaparId", ""),
             dbt = obj.optString("dbt", "No"),
+            cwn = obj.optString("cwn", "No"),
             studentClass = obj.optString("studentClass", "Class 1"),
             studentName = obj.optString("studentName", ""),
             dob = obj.optString("dob", ""),
